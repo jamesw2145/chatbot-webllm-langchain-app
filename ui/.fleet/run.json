@@ -1,0 +1,40 @@
+{
+    "configurations": [
+        {
+            "name": "server",
+            "type": "fastapi",
+            "workingDir": "$PROJECT_DIR$/../",
+            "environment": {
+                "PYTHONPATH": "$PROJECT_DIR$"
+            },
+            "module": "server.main",
+            "application": "app",
+            "arguments": ["--reload", "--port=8000"]
+        },
+        {
+            "type": "npm",
+            "name": "ui",
+            "command": "run dev",
+            "commandArguments": ["--", "--port=3333"]
+        },
+        {
+            "type": "browser",
+            "name": "browser",
+            "url": "http://localhost:3333"
+        },
+        {
+            "type": "command",
+            "name": "ui + browser",
+            "dependsOn": ["ui", "browser"],
+            "program": "echo",
+            "args": ["final"]
+        },
+        {
+            "type": "command",
+            "name": "server + ui + browser",
+            "dependsOn": ["server", "ui", "browser"],
+            "program": "echo",
+            "args": ["final"]
+        }
+    ]
+}
